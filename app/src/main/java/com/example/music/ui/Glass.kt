@@ -1,8 +1,8 @@
 package com.example.music.ui
 
 import android.graphics.Bitmap
-import com.example.music.LuminaLightColors
-import com.example.music.LuminaColors
+import com.example.music.VersoLightColors
+import com.example.music.VersoColors
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -189,7 +189,7 @@ fun DarkScope(content: @Composable () -> Unit) {
     val look = LocalLook.current
     if (look.light) {
         CompositionLocalProvider(LocalLook provides look.copy(theme = 0)) {
-            LuminaTheme(light = false, content = content)
+            VersoTheme(light = false, content = content)
         }
     } else {
         content()
@@ -197,8 +197,8 @@ fun DarkScope(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun LuminaTheme(light: Boolean, content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (light) LuminaLightColors else LuminaColors) {
-        ProvideTextStyle(LocalTextStyle.current.copy(fontFamily = LuminaFont), content)
+fun VersoTheme(light: Boolean, content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = if (light) VersoLightColors else VersoColors) {
+        ProvideTextStyle(LocalTextStyle.current.copy(fontFamily = VersoFont), content)
     }
 }

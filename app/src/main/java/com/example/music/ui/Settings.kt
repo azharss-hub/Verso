@@ -133,6 +133,7 @@ fun SettingsScreen(
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
                     when (page) {
                         0 -> {
+                            item { ProfileCard() }
                             item { SectionLink("Tampilan", Icons.Rounded.Palette, "Tampilan", "Tema, blur, ukuran teks, mode lirik") { page = 2 } }
                             item { SectionLink("Musik dan Perpustakaan", Icons.Rounded.LibraryMusic, "Musik dan Perpustakaan", "Urutan lagu, folder musik, lagu tersembunyi") { page = 3 } }
                             item { SectionLink("Lirik", Icons.Rounded.Mic, "Lirik", "Folder lirik, layar kunci, tetap menyala") { page = 4 } }
@@ -235,7 +236,7 @@ fun SettingsScreen(
                         5 -> {
                             item {
                                 Group {
-                                    ActionRow("Backup", "Simpan playlist, favorit, dan setelan ke file") { backupPicker.launch("lumina-backup.json") }
+                                    ActionRow("Backup", "Simpan playlist, favorit, dan setelan ke file") { backupPicker.launch("verso-backup.json") }
                                     Divider2()
                                     ActionRow("Restore", "Pulihkan dari file backup") { restorePicker.launch(arrayOf("*/*")) }
                                     Divider2()
@@ -284,7 +285,7 @@ fun SettingsScreen(
                     Text("Belum ada crash yang tercatat.", color = ink().copy(alpha = 0.7f), modifier = Modifier.padding(vertical = 12.dp))
                 } else {
                     Text(
-                        "File .txt juga tersimpan di folder Download/Lumina.",
+                        "File .txt juga tersimpan di folder Download/Verso.",
                         color = ink().copy(alpha = 0.6f), fontSize = 12.sp,
                         modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
                     )
@@ -680,7 +681,7 @@ fun OffsetDialog(viewModel: PlayerViewModel, songId: Long, onDismiss: () -> Unit
     }
 }
 
-// While this is on screen, Lumina may stay visible over the lock screen.
+// While this is on screen, Verso may stay visible over the lock screen.
 @Composable
 fun LockScreenEffect(showWhenLocked: Boolean, keepScreenOn: Boolean) {
     val activity = LocalContext.current as? Activity

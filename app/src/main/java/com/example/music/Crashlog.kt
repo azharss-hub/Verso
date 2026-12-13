@@ -35,7 +35,7 @@ object CrashLog {
             runCatching {
                 val time = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
                 val text = buildString {
-                    appendLine("Lumina crash report")
+                    appendLine("Verso crash report")
                     appendLine("Waktu: $time")
                     appendLine("HP: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
                     appendLine("Thread: ${thread.name}")
@@ -53,15 +53,15 @@ object CrashLog {
             // Copy inside the app folder.
             runCatching {
                 val dir = app.getExternalFilesDir(null) ?: app.filesDir
-                File(dir, "lumina-crash.txt").writeText(text)
+                File(dir, "verso-crash.txt").writeText(text)
             }
-            // Copy in Download/Lumina, easy to find in any file manager.
+            // Copy in Download/Verso, easy to find in any file manager.
             runCatching {
                 if (Build.VERSION.SDK_INT >= 29) {
                     val values = ContentValues().apply {
-                        put(MediaStore.Downloads.DISPLAY_NAME, "lumina-crash-${System.currentTimeMillis()}.txt")
+                        put(MediaStore.Downloads.DISPLAY_NAME, "verso-crash-${System.currentTimeMillis()}.txt")
                         put(MediaStore.Downloads.MIME_TYPE, "text/plain")
-                        put(MediaStore.Downloads.RELATIVE_PATH, "Download/Lumina")
+                        put(MediaStore.Downloads.RELATIVE_PATH, "Download/Verso")
                     }
                     val uri = app.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
                     if (uri != null) {

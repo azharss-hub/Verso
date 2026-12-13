@@ -205,7 +205,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
                 )
             }
             val json = JSONObject()
-                .put("app", "Lumina")
+                .put("app", "Verso")
                 .put("version", 1)
                 .put("favorites", JSONArray(favorites.toList()))
                 .put("folders", JSONArray(selectedFolders.toList()))
@@ -232,7 +232,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
                     JSONObject(text)
                 }.getOrNull()
             }
-            if (json == null || json.optString("app") != "Lumina") {
+            if (json == null || json.optString("app") !in listOf("Verso", "Lumina")) { // backup lama tetap bisa dipulihkan
                 notice = "File backup tidak valid"
                 return@launch
             }

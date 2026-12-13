@@ -4,20 +4,20 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-val LuminaNavy = Color(0xFF0B1426)
-val LuminaBlue = Color(0xFF4FC3F7)
+val VersoNavy = Color(0xFF0B1426)
+val VersoBlue = Color(0xFF4FC3F7)
 
-val LuminaColors = darkColorScheme(
-    primary = LuminaBlue,
+val VersoColors = darkColorScheme(
+    primary = VersoBlue,
     onPrimary = Color(0xFF00263A),
     secondary = Color(0xFF8AB4F8),
-    background = LuminaNavy,
+    background = VersoNavy,
     surface = Color(0xFF14213A),
     onBackground = Color.White,
     onSurface = Color.White
 )
 
-val LuminaLightColors = lightColorScheme(
+val VersoLightColors = lightColorScheme(
     primary = Color(0xFF0A84FF),
     onPrimary = Color.White,
     secondary = Color(0xFF0A84FF),

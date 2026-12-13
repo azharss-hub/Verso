@@ -40,7 +40,7 @@ class PlaybackStore(context: Context) {
             prefs.edit().putLong("sleep", value).apply()
         }
 
-    val lastTitle: String get() = lastItem()?.optString("title") ?: "Lumina"
+    val lastTitle: String get() = lastItem()?.optString("title") ?: "Verso"
     val lastArtist: String get() = lastItem()?.optString("artist") ?: "Belum ada lagu"
 
     private fun queue() = JSONArray(prefs.getString("queue", "[]"))

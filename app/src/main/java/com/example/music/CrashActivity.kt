@@ -19,14 +19,14 @@ class CrashActivity : Activity() {
         val pad = (16 * resources.displayMetrics.density).toInt()
 
         val title = TextView(this).apply {
-            text = "Lumina berhenti. Salin laporan ini dan kirim ke Claude."
+            text = "Verso berhenti. Salin laporan ini dan kirim ke Claude."
             textSize = 16f
         }
         val copy = Button(this).apply {
             text = "Salin laporan"
             setOnClickListener {
                 val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(ClipData.newPlainText("Lumina crash", trace))
+                clipboard.setPrimaryClip(ClipData.newPlainText("Verso crash", trace))
                 Toast.makeText(this@CrashActivity, "Tersalin", Toast.LENGTH_SHORT).show()
             }
         }

@@ -79,7 +79,7 @@ class CardBg(val label: String, val kind: Int, val a: Int = 0, val b: Int = 0)
 private const val CARD_W = 1080
 private const val CARD_H = 1350
 
-private fun luminance(color: Int): Float =
+private fun versonce(color: Int): Float =
     (0.299f * AColor.red(color) + 0.587f * AColor.green(color) + 0.114f * AColor.blue(color)) / 255f
 
 private fun darker(color: Int, factor: Float): Int {
@@ -96,8 +96,8 @@ private fun font(context: Context, name: String, fallback: Typeface): Typeface {
 
 fun cardIsLight(bg: CardBg): Boolean = when (bg.kind) {
     2 -> false
-    1 -> luminance((bg.a + bg.b) / 2) > 0.62f
-    else -> luminance(bg.a) > 0.62f
+    1 -> versonce((bg.a + bg.b) / 2) > 0.62f
+    else -> versonce(bg.a) > 0.62f
 }
 
 // A smooth blur: shrink, blur a few times, and let the screen scale it back up.
@@ -226,7 +226,7 @@ fun renderCard(
                 }
             }
         }
-        c.drawText("lumina", x + logoSize + 12, y, wm)
+        c.drawText("verso", x + logoSize + 12, y, wm)
     }
 
     if (lyrics == null) {
@@ -274,9 +274,9 @@ fun renderCard(
 fun saveCard(context: Context, bmp: Bitmap): Uri? {
     if (Build.VERSION.SDK_INT < 29) return null
     val values = ContentValues().apply {
-        put(MediaStore.Images.Media.DISPLAY_NAME, "lumina_${System.currentTimeMillis()}.png")
+        put(MediaStore.Images.Media.DISPLAY_NAME, "verso_${System.currentTimeMillis()}.png")
         put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-        put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Lumina")
+        put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Verso")
     }
     val resolver = context.contentResolver
     val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return null
@@ -525,7 +525,7 @@ fun ShareCardScreen(
                                 .background(Color.White.copy(alpha = 0.14f))
                                 .clickable {
                                     val b = finalCard() ?: return@clickable
-                                    if (saveCard(context, b) != null) toast("Tersimpan di Galeri (Pictures/Lumina)")
+                                    if (saveCard(context, b) != null) toast("Tersimpan di Galeri (Pictures/Verso)")
                                     else toast("Simpan gambar butuh Android 10 ke atas")
                                 },
                             verticalAlignment = Alignment.CenterVertically,

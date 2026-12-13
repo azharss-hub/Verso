@@ -119,7 +119,7 @@ private val libTabs = listOf("Playlist" to 4, "Favorit" to 3, "Artis" to 2, "Alb
 fun LibraryScreen(viewModel: PlayerViewModel, granted: Boolean, onAskPermission: () -> Unit) {
     val settings = viewModel.settings
     CompositionLocalProvider(LocalLook provides Look(settings.theme, settings.glass)) {
-        ProvideTextStyle(LocalTextStyle.current.copy(fontFamily = LuminaFont)) {
+        ProvideTextStyle(LocalTextStyle.current.copy(fontFamily = VersoFont)) {
             LibraryContent(viewModel, granted, onAskPermission)
         }
     }
@@ -388,9 +388,9 @@ private fun PageTitle(text: String, action: @Composable () -> Unit = {}) {
 
 @Composable
 private fun TopButtons(onStats: () -> Unit, onSettings: () -> Unit) {
-    RoundButton(Icons.Rounded.AccountCircle, "Statistik", onStats)
+    RoundButton(Icons.Rounded.BarChart, "Statistik", onStats)
     Spacer(Modifier.width(10.dp))
-    RoundButton(Icons.Rounded.MoreHoriz, "Setelan", onSettings)
+    RoundButton(Icons.Rounded.Settings, "Setelan", onSettings)
 }
 
 @Composable
@@ -471,17 +471,16 @@ private fun HomePage(
                 Modifier.fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 16.dp, bottom = 14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    Icons.Rounded.AccountCircle,
-                    null,
-                    tint = Color.White.copy(alpha = 0.8f),
-                    modifier = Modifier.size(44.dp)
-                )
+                Avatar(44.dp)
                 Column(Modifier.weight(1f).padding(start = 12.dp)) {
                     Text(greeting, color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp)
-                    Text("Lumina", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        Profile.name.ifBlank { "Verso" },
+                        color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold,
+                        maxLines = 1
+                    )
                 }
-                RoundButton(Icons.Rounded.GraphicEq, "Statistik", onStats)
+                RoundButton(Icons.Rounded.BarChart, "Statistik", onStats)
                 Spacer(Modifier.width(10.dp))
                 RoundButton(Icons.Rounded.Settings, "Setelan", onSettings)
             }

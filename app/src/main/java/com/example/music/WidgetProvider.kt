@@ -163,12 +163,12 @@ class WidgetProvider : AppWidgetProvider() {
             val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
             val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 110)
             val layout = when {
-                height < 110 -> R.layout.widget_lumina_small
-                width < 250 -> R.layout.widget_lumina_tall
-                else -> R.layout.widget_lumina
+                height < 110 -> R.layout.widget_verso_small
+                width < 250 -> R.layout.widget_verso_tall
+                else -> R.layout.widget_verso
             }
             val views = RemoteViews(context.packageName, layout)
-            if (layout == R.layout.widget_lumina_small) {
+            if (layout == R.layout.widget_verso_small) {
                 views.setViewVisibility(
                     R.id.widget_cover,
                     if (width >= 220) View.VISIBLE else View.GONE

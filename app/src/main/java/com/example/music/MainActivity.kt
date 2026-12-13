@@ -71,7 +71,7 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(granted) {
                 if (granted) viewModel.loadSongs() else launcher.launch(permission)
             }
-            MaterialTheme(colorScheme = LuminaColors) {
+            MaterialTheme(colorScheme = VersoColors) {
                 LibraryScreen(viewModel, granted, onAskPermission = { launcher.launch(permission) })
             }
         }
