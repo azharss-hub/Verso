@@ -1,54 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:gravity="center" android:orientation="vertical">
-
-<LinearLayout
-    android:layout_width="match_parent" android:layout_height="wrap_content"
     android:id="@android:id/background"
-    android:background="@drawable/widget_bg" android:gravity="center_vertical"
-    android:clipChildren="false" android:clipToPadding="false"
-    android:orientation="horizontal" android:padding="14dp">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:foreground="@drawable/widget_sheen"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="14dp">
 
     <ImageView android:id="@+id/widget_cover"
-        android:layout_width="84dp" android:layout_height="84dp" />
+        android:layout_width="88dp" android:layout_height="88dp" />
 
     <LinearLayout
-        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_width="0dp" android:layout_height="88dp"
         android:layout_weight="1" android:layout_marginStart="14dp"
         android:orientation="vertical">
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="36dp">
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:orientation="vertical">
-                <TextView android:id="@+id/widget_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="#FFFFFFFF" android:maxLines="1" android:ellipsize="end" android:textStyle="bold"/>
-                <TextView android:id="@+id/widget_artist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#CCFFFFFF" android:maxLines="1" android:ellipsize="end"/>
-            </LinearLayout>
-            <ImageView android:id="@+id/widget_share" android:background="?android:attr/selectableItemBackgroundBorderless" 
-                android:layout_width="28dp" android:layout_height="28dp" android:layout_marginEnd="-3dp"
-                android:src="@android:drawable/ic_menu_share" android:tint="#FFFFFFFF" />
-        </LinearLayout>
+        <TextView android:id="@+id/widget_title"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="17sp" android:textStyle="bold" android:textColor="#FFFFFFFF"
+            android:includeFontPadding="false" android:singleLine="true" android:ellipsize="none" android:requiresFadingEdge="horizontal" android:fadingEdgeLength="24dp" />
+        <TextView android:id="@+id/widget_artist"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" android:textSize="13sp" android:textColor="#99FFFFFF"
+            android:includeFontPadding="false" android:singleLine="true" android:ellipsize="none" android:requiresFadingEdge="horizontal" android:fadingEdgeLength="24dp" />
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="16dp"
-            android:gravity="center_vertical">
-            <TextView android:id="@+id/widget_elapsed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#CCFFFFFF" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:gravity="center_vertical">
+            <TextView android:id="@+id/widget_elapsed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#99FFFFFF" android:fontFeatureSettings="tnum" />
             <ImageView android:id="@+id/widget_progress"
                 android:layout_width="0dp" android:layout_height="10dp"
                 android:layout_weight="1" android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp" android:scaleType="fitXY" />
-            <TextView android:id="@+id/widget_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#CCFFFFFF" />
+            <TextView android:id="@+id/widget_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#99FFFFFF" android:fontFeatureSettings="tnum" />
         </LinearLayout>
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="32dp"
-            android:gravity="center_vertical" android:layout_marginEnd="-8dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="30dp"
+            android:gravity="center_vertical">
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:text="ılıl  Lumina / Music"
-                android:textSize="11sp" android:textColor="#CCFFFFFF" android:maxLines="1" android:ellipsize="end" />
-            <ImageView android:id="@+id/widget_previous" android:background="?android:attr/selectableItemBackgroundBorderless"  android:layout_width="38dp" android:layout_height="32dp" android:padding="5dp" android:src="@drawable/ic_w_prev" />
-            <ImageView android:id="@+id/widget_play" android:background="?android:attr/selectableItemBackgroundBorderless"  android:layout_width="38dp" android:layout_height="32dp" android:padding="5dp" android:src="@drawable/ic_w_play" />
-            <ImageView android:id="@+id/widget_next" android:background="?android:attr/selectableItemBackgroundBorderless"  android:layout_width="38dp" android:layout_height="32dp" android:padding="5dp" android:src="@drawable/ic_w_next" />
+                android:textSize="11sp" android:textColor="#73FFFFFF" android:singleLine="true" android:ellipsize="none" android:requiresFadingEdge="horizontal" android:fadingEdgeLength="24dp" />
+            <ImageView android:id="@+id/widget_previous" android:layout_width="40dp" android:layout_height="30dp" android:padding="4dp" android:src="@drawable/ic_w_prev" android:contentDescription="Sebelumnya" />
+            <ImageView android:id="@+id/widget_play" android:layout_width="40dp" android:layout_height="30dp" android:padding="4dp" android:src="@drawable/ic_w_play" android:contentDescription="Putar atau jeda" />
+            <ImageView android:id="@+id/widget_next" android:layout_width="40dp" android:layout_height="30dp" android:padding="4dp" android:src="@drawable/ic_w_next" android:contentDescription="Berikutnya" />
         </LinearLayout>
     </LinearLayout>
-</LinearLayout>
 </LinearLayout>
