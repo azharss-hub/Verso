@@ -1,5 +1,5 @@
 package com.example.music
- 
+
 import android.app.PendingIntent
 import android.content.Intent
 import android.graphics.Bitmap
@@ -20,9 +20,9 @@ import androidx.media3.session.SessionResult
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
- 
+
 const val SLEEP_COMMAND = "com.example.music.SLEEP"
- 
+
 class PlaybackService : MediaSessionService() {
     private var session: MediaSession? = null
     private lateinit var player: ExoPlayer
@@ -30,25 +30,37 @@ class PlaybackService : MediaSessionService() {
     private val handler = Handler(Looper.getMainLooper())
     private val shuffleCommand = SessionCommand("com.example.music.SHUFFLE", Bundle.EMPTY)
     private val sleepCommand = SessionCommand(SLEEP_COMMAND, Bundle.EMPTY)
- 
+
     private val sleepTask = Runnable {
         player.pause()
         store.sleep = 0L
     }
- 
+
     private val saveTask = object : Runnable {
         override fun run() {
             if (player.isPlaying) store.saveState(player)
             handler.postDelayed(this, 5000)
         }
     }
- 
+
+    // Kirim posisi lagu ke widget tiap detik.
+    private val widgetTick = object : Runnable {
+        override fun run() {
+            WidgetProvider.updateProgress(
+                this@PlaybackService,
+                player.currentPosition,
+                player.duration
+            )
+            handler.postDelayed(this, 1000)
+        }
+    }
+
     private fun shuffleButton(enabled: Boolean) = CommandButton.Builder()
         .setDisplayName(if (enabled) "Acak aktif" else "Acak mati")
         .setIconResId(if (enabled) R.drawable.ic_shuffle_on else R.drawable.ic_shuffle_off)
         .setSessionCommand(shuffleCommand)
         .build()
- 
+
     // minutes: 0 = off, -1 = stop at the end of this song.
     private fun setSleep(minutes: Int) {
         handler.removeCallbacks(sleepTask)
@@ -60,7 +72,7 @@ class PlaybackService : MediaSessionService() {
             else -> 0L
         }
     }
- 
+
     private fun refreshWidget(playing: Boolean) {
         val data = player.mediaMetadata
         val art: Bitmap? = data.artworkData?.let { bytes ->
@@ -79,7 +91,7 @@ class PlaybackService : MediaSessionService() {
             art
         )
     }
- 
+
     override fun onCreate() {
         super.onCreate()
         store = PlaybackStore(this)
@@ -97,13 +109,13 @@ class PlaybackService : MediaSessionService() {
             override fun onShuffleModeEnabledChanged(shuffleModeEnabled: Boolean) {
                 session?.setCustomLayout(ImmutableList.of(shuffleButton(shuffleModeEnabled)))
             }
- 
+
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
                 if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) {
                     setSleep(0)
                 }
             }
- 
+
             override fun onEvents(player: Player, events: Player.Events) {
                 if (events.contains(Player.EVENT_TIMELINE_CHANGED)) store.saveQueue(player)
                 store.saveState(player)
@@ -118,6 +130,7 @@ class PlaybackService : MediaSessionService() {
             }
         })
         handler.postDelayed(saveTask, 5000)
+        handler.post(widgetTick)
         val openApp = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
@@ -138,7 +151,7 @@ class PlaybackService : MediaSessionService() {
                         .setAvailableSessionCommands(commands)
                         .build()
                 }
- 
+
                 override fun onCustomCommand(
                     session: MediaSession,
                     controller: MediaSession.ControllerInfo,
@@ -152,7 +165,7 @@ class PlaybackService : MediaSessionService() {
                     }
                     return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
                 }
- 
+
                 override fun onAddMediaItems(
                     mediaSession: MediaSession,
                     controller: MediaSession.ControllerInfo,
@@ -166,15 +179,16 @@ class PlaybackService : MediaSessionService() {
             .build()
         refreshWidget(false)
     }
- 
+
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo) = session
- 
+
     override fun onTaskRemoved(rootIntent: Intent?) {
         val active = session?.player ?: return
         if (!active.playWhenReady || active.mediaItemCount == 0) stopSelf()
     }
- 
+
     override fun onDestroy() {
+        // Ini juga menghentikan widgetTick dan saveTask.
         handler.removeCallbacksAndMessages(null)
         store.saveState(player)
         store.sleep = 0L
@@ -185,4 +199,3 @@ class PlaybackService : MediaSessionService() {
         super.onDestroy()
     }
 }
- 
