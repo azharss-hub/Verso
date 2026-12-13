@@ -119,7 +119,7 @@ class WidgetProvider : AppWidgetProvider() {
                     R.id.widget_play,
                     if (playing) R.drawable.ic_w_pause else R.drawable.ic_w_play
                 )
-                bindProgress(views)
+                bindProgress(context, views, manager, id)
                 views.setOnClickPendingIntent(R.id.widget_previous, action(PREVIOUS))
                 views.setOnClickPendingIntent(R.id.widget_play, action(PLAY))
                 views.setOnClickPendingIntent(R.id.widget_next, action(NEXT))
@@ -142,6 +142,7 @@ class WidgetProvider : AppWidgetProvider() {
                     PendingIntent.FLAG_IMMUTABLE
                 )
                 views.setOnClickPendingIntent(R.id.widget_root, openApp)
+                views.setOnClickPendingIntent(android.R.id.background, openApp)
                 manager.updateAppWidget(id, views)
             }
         }
@@ -176,16 +177,27 @@ class WidgetProvider : AppWidgetProvider() {
             if (ids.isEmpty()) return
             for (id in ids) {
                 val views = viewsFor(context, manager, id)
-                bindProgress(views)
+                bindProgress(context, views, manager, id)
                 manager.partiallyUpdateAppWidget(id, views)
             }
         }
 
-        private fun bindProgress(views: RemoteViews) {
+        private fun bindProgress(
+            context: Context,
+            views: RemoteViews,
+            manager: AppWidgetManager,
+            id: Int
+        ) {
+            val options = manager.getAppWidgetOptions(id)
+            val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
+            val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 110)
+            // Lebar bar = lebar widget dikurangi cover, label waktu, dan padding.
+            val barDp = width - if (width >= 250 && height >= 110) 194 else 90
             views.setTextViewText(R.id.widget_elapsed, time(position))
             views.setTextViewText(R.id.widget_duration, time(duration))
             val fraction = if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
-            views.setImageViewBitmap(R.id.widget_progress, bar(fraction))
+            val density = context.resources.displayMetrics.density
+            views.setImageViewBitmap(R.id.widget_progress, bar(fraction, barDp.coerceAtLeast(40), density))
         }
 
         private fun time(ms: Long): String {
@@ -193,16 +205,20 @@ class WidgetProvider : AppWidgetProvider() {
             return "%d:%02d".format(s / 60, s % 60)
         }
 
-        private fun bar(fraction: Float): Bitmap {
-            val bmp = Bitmap.createBitmap(600, 36, Bitmap.Config.ARGB_8888)
+        private fun bar(fraction: Float, widthDp: Int, density: Float): Bitmap {
+            val width = (widthDp * density).toInt()
+            val height = (10 * density).toInt()
+            val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bmp)
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-            val x = 18f + 564f * fraction
-            paint.color = 0x55FFFFFF
-            canvas.drawRoundRect(0f, 13f, 600f, 23f, 5f, 5f, paint)
+            val radius = height / 2f
+            val half = 2 * density
+            val x = radius + (width - 2 * radius) * fraction
+            paint.color = 0x66FFFFFF
+            canvas.drawRoundRect(0f, radius - half, width.toFloat(), radius + half, half, half, paint)
             paint.color = Color.WHITE
-            canvas.drawRoundRect(0f, 13f, x, 23f, 5f, 5f, paint)
-            canvas.drawCircle(x, 18f, 18f, paint)
+            canvas.drawRoundRect(0f, radius - half, x, radius + half, half, half, paint)
+            canvas.drawCircle(x, radius, radius, paint)
             return bmp
         }
 
