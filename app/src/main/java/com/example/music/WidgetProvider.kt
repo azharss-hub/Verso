@@ -1,6 +1,8 @@
 package com.example.music
 
 import android.app.PendingIntent
+import android.os.Build
+import android.content.res.ColorStateList
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
@@ -19,6 +21,7 @@ import android.os.Looper
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
@@ -88,6 +91,10 @@ class WidgetProvider : AppWidgetProvider() {
         )
 
         private var state: State? = null
+        // Konsentris dengan kartu: (28dp - 14dp) pada cover 88dp di bitmap 256px.
+        private const val CORNER = 41f
+        private const val GLASS = 0xFF24201C.toInt()
+
         private var position = 0L
         private var duration = 0L
 
@@ -120,20 +127,10 @@ class WidgetProvider : AppWidgetProvider() {
                     if (playing) R.drawable.ic_w_pause else R.drawable.ic_w_play
                 )
                 bindProgress(context, views, manager, id)
+                tint(views, art)
                 views.setOnClickPendingIntent(R.id.widget_previous, action(PREVIOUS))
                 views.setOnClickPendingIntent(R.id.widget_play, action(PLAY))
                 views.setOnClickPendingIntent(R.id.widget_next, action(NEXT))
-
-                val send = Intent(Intent.ACTION_SEND)
-                    .setType("text/plain")
-                    .putExtra(Intent.EXTRA_TEXT, "$title - $artist")
-                val share = PendingIntent.getActivity(
-                    context,
-                    1,
-                    Intent.createChooser(send, "Bagikan lagu"),
-                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-                )
-                views.setOnClickPendingIntent(R.id.widget_share, share)
 
                 val openApp = PendingIntent.getActivity(
                     context,
@@ -141,10 +138,24 @@ class WidgetProvider : AppWidgetProvider() {
                     Intent(context, MainActivity::class.java),
                     PendingIntent.FLAG_IMMUTABLE
                 )
-                views.setOnClickPendingIntent(R.id.widget_root, openApp)
                 views.setOnClickPendingIntent(android.R.id.background, openApp)
                 manager.updateAppWidget(id, views)
             }
+        }
+
+        /** Warna kaca mengikuti cover (Android 12+). */
+        private fun tint(views: RemoteViews, art: Bitmap?) {
+            if (Build.VERSION.SDK_INT < 31) return
+            val accent = art?.let {
+                val soft = it.copy(Bitmap.Config.ARGB_8888, false)
+                Bitmap.createScaledBitmap(soft, 1, 1, true).getPixel(0, 0)
+            } ?: GLASS
+            val color = ColorUtils.setAlphaComponent(ColorUtils.blendARGB(GLASS, accent, 0.28f), 0x73)
+            views.setColorStateList(
+                android.R.id.background,
+                "setBackgroundTintList",
+                ColorStateList.valueOf(color)
+            )
         }
 
         private fun viewsFor(context: Context, manager: AppWidgetManager, id: Int): RemoteViews {
@@ -212,13 +223,12 @@ class WidgetProvider : AppWidgetProvider() {
             val canvas = Canvas(bmp)
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
             val radius = height / 2f
-            val half = 2 * density
-            val x = radius + (width - 2 * radius) * fraction
+            val half = 2.5f * density
+            val x = width * fraction
             paint.color = 0x66FFFFFF
             canvas.drawRoundRect(0f, radius - half, width.toFloat(), radius + half, half, half, paint)
             paint.color = Color.WHITE
             canvas.drawRoundRect(0f, radius - half, x, radius + half, half, half, paint)
-            canvas.drawCircle(x, radius, radius, paint)
             return bmp
         }
 
@@ -237,10 +247,10 @@ class WidgetProvider : AppWidgetProvider() {
                 matrix.postTranslate((size - src.width * scale) / 2, (size - src.height * scale) / 2)
                 paint.shader = BitmapShader(src, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
                     .apply { setLocalMatrix(matrix) }
-                canvas.drawRoundRect(0f, 0f, 256f, 256f, 32f, 32f, paint)
+                canvas.drawRoundRect(0f, 0f, 256f, 256f, CORNER, CORNER, paint)
             } else {
                 paint.color = 0xFF10161A.toInt()
-                canvas.drawRoundRect(0f, 0f, 256f, 256f, 32f, 32f, paint)
+                canvas.drawRoundRect(0f, 0f, 256f, 256f, CORNER, CORNER, paint)
                 paint.color = Color.WHITE
                 paint.strokeWidth = 4f
                 paint.strokeCap = Paint.Cap.ROUND
